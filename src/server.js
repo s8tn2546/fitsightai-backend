@@ -38,6 +38,10 @@ app.use("/advisor", advisorRouter);
 app.use("/user", userRouter);
 app.use("/market", marketRouter);
 
+app.get("/", (req, res) => {
+  res.json({ ok: true, service: "backend" });
+});
+
 const server = http.createServer(app);
 const io = new SocketIOServer(server, {
   cors: {
